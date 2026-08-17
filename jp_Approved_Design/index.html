@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeeva Ponnuchamy — Author, Storyteller & Screenwriter</title>
+  <meta name="description" content="Official website of Jeeva Ponnuchamy — Author, Storyteller, Screenwriter, and Film Editor. Explore published books, screenplays, Tamil literature, and creative journey.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Tamil:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Ambient Glow Overlay -->
+  <div class="bg-glow"></div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="logo">
+        <span class="accent">Jeeva</span> Ponnuchamy
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="#hero" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="works.html">Works</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#categories">Explore</a></li>
+        <li><a href="#achievements">Recognition</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <button class="mobile-toggle" aria-label="Toggle navigation menu">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <!-- SECTION 1 — HERO (Above the Fold) -->
+  <section class="hero-section" id="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          <span>Official Author Portfolio</span>
+        </div>
+
+        <h1 class="hero-title font-serif text-gradient">
+          Jeeva Ponnuchamy
+        </h1>
+
+        <div class="hero-subtitle">
+          <span>Author</span> • <span>Storyteller</span> • <span>Screenwriter</span> • <span id="typingSubtitle" style="color: var(--accent);">Creative Thinker</span>
+        </div>
+
+        <blockquote class="hero-quote">
+          "Every story begins with a single thought. My passion is transforming ideas into words that connect, inspire, and endure."
+        </blockquote>
+
+        <p class="hero-intro">
+          For over a decade, I have explored storytelling through books, screenplays, and creative writing. My work celebrates imagination, human emotion, and the timeless power of stories.
+        </p>
+
+        <div class="hero-cta">
+          <a href="works.html" class="btn btn-primary">
+            Explore My Works →
+          </a>
+          <button class="btn btn-secondary" onclick="openModal('contactModal')">
+            Get in Touch
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <div class="hero-portrait-wrap">
+          <img src="images/author_portrait.png" alt="Jeeva Ponnuchamy - Author Portrait" onerror="this.src='../jp/Gemini_Generated_Image_qxf53rqxf53rqxf5.png'">
+          <div class="hero-portrait-overlay">
+            <span class="portrait-tag">Author & Screenwriter</span>
+            <span class="font-tamil" style="color: var(--text-muted); font-size: 0.85rem;">ஜீவா பொன்னுச்சாமி</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 — FEATURED WORKS -->
+  <section class="featured-section" id="featured">
+    <div class="container">
+      <span class="section-tag">Selected Works</span>
+      <h2 class="section-heading">Featured Works</h2>
+      <p class="section-desc">Handpicked books and literary works showcasing craft, emotion, and storytelling.</p>
+
+      <div class="works-grid">
+        <!-- Book 1 -->
+        <article class="work-card">
+          <div class="work-cover">
+            <img src="images/book_editing.png" alt="Film Editing Craft Book Cover" onerror="this.src='../jp/image_8fc0c551.png'">
+          </div>
+          <div class="work-body">
+            <div class="work-header">
+              <span class="work-genre">Cinema / Non-Fiction</span>
+              <span class="work-year">2018</span>
+            </div>
+            <h3 class="work-title">The Art of Film Editing</h3>
+            <p class="work-desc">
+              India's first comprehensive Tamil-language book decoding the principles, rhythm, and structural mechanics of cinema editing. Submitted to the 66th National Film Awards.
+            </p>
+            <div class="work-footer">
+              <button class="work-link" onclick="openModal('workModal', 'The Art of Film Editing', 'India\'s first comprehensive Tamil-language book on film editing craft. Nominated/Submitted to 66th National Film Awards for Best Book on Cinema.')">
+                View Details →
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Book 2 -->
+        <article class="work-card">
+          <div class="work-cover">
+            <img src="images/book_poetry.png" alt="Tamil Poetry Collection Book Cover" onerror="this.src='../jp/Gemini_Generated_Image_qxf53rqxf53rqxf5.png'">
+          </div>
+          <div class="work-body">
+            <div class="work-header">
+              <span class="work-genre">Poetry</span>
+              <span class="work-year">2014</span>
+            </div>
+            <h3 class="work-title">Echoes of the Soul (கவிதைகள்)</h3>
+            <p class="work-desc">
+              A collected volume of contemporary Tamil poetry reflecting on human solitude, passing moments, nature, and deep introspective emotion.
+            </p>
+            <div class="work-footer">
+              <button class="work-link" onclick="openModal('workModal', 'Echoes of the Soul', 'A celebrated collection of Tamil verse exploring human emotions, memory, and existential stillness.')">
+                View Details →
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Book 3 -->
+        <article class="work-card">
+          <div class="work-cover">
+            <img src="images/author_portrait.png" alt="Screenplays & Short Stories Cover" onerror="this.src='../jp/image_8fc0c551.png'">
+          </div>
+          <div class="work-body">
+            <div class="work-header">
+              <span class="work-genre">Screenplay & Fiction</span>
+              <span class="work-year">2021</span>
+            </div>
+            <h3 class="work-title">Shadows & Light</h3>
+            <p class="work-desc">
+              A compelling compilation of original film screenplays, short drama treatments, and published narrative short stories exploring realism and character arcs.
+            </p>
+            <div class="work-footer">
+              <button class="work-link" onclick="openModal('workModal', 'Shadows & Light', 'Original feature screenplays and short stories crafted for cinema and literary journals.')">
+                View Details →
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 — ABOUT THE AUTHOR -->
+  <section class="about-section" id="about">
+    <div class="container about-grid">
+      <div class="about-img-wrap">
+        <img src="images/author_portrait.png" alt="Meet Jeeva Ponnuchamy" onerror="this.src='../jp/Gemini_Generated_Image_qxf53rqxf53rqxf5.png'">
+      </div>
+
+      <div class="about-content">
+        <span class="section-tag">Biography</span>
+        <h2 class="section-heading">Meet the Author</h2>
+        <p>
+          Writing is more than arranging words on a page—it is about creating experiences that resonate with readers. Through books, scripts, and creative projects, I strive to tell stories that inspire thought, emotion, and meaningful conversations.
+        </p>
+        <p>
+          A First Class Honours graduate of the prestigious <strong>MGR Government Film and Television Institute of Tamil Nadu</strong>, Jeeva Ponnuchamy has spent over a decade shaping stories across medium boundaries—from editing 60+ short films and 13 documentaries to publishing pioneering books in Tamil literature.
+        </p>
+        <p>
+          His dedication to cinema and literature bridges technical mastery with deep human empathy, inspiring both young readers and upcoming film directors across Tamil Nadu.
+        </p>
+        <div style="margin-top: 2rem;">
+          <a href="about.html" class="btn btn-primary">
+            Read Full Biography →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 — WRITING JOURNEY -->
+  <section class="journey-section" id="journey">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <span class="section-tag">Milestones</span>
+        <h2 class="section-heading">Writing Journey</h2>
+        <p class="section-desc" style="margin: 0 auto;">A visual chronicle of creative growth, publications, and cinematic milestones.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-track">
+          <!-- Step 1 -->
+          <div class="timeline-node">
+            <div class="timeline-year">2010</div>
+            <h4>Started Writing</h4>
+            <p>Began publishing short stories and articles in literary magazines and film journals.</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="timeline-node">
+            <div class="timeline-year">2014</div>
+            <h4>First Published Work</h4>
+            <p>Released first collected volume of Tamil poetry to critical literary acclaim.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="timeline-node">
+            <div class="timeline-year">2018</div>
+            <h4>Screenplay & Craft Book</h4>
+            <p>Authored India's first Tamil book on film editing craft and developed original screenplays.</p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="timeline-node">
+            <div class="timeline-year">2023</div>
+            <h4>National Recognition</h4>
+            <p>Submitted craft book to 66th National Film Awards and mentored new storytellers.</p>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="timeline-node">
+            <div class="timeline-year">Today</div>
+            <h4>Continuing New Stories</h4>
+            <p>Penning new fiction manuscripts, feature film scripts, and mentoring upcoming writers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 — EXPLORE MY WORKS (Categories) -->
+  <section class="categories-section" id="categories">
+    <div class="container">
+      <div style="text-align: center;">
+        <span class="section-tag">Explore Portfolio</span>
+        <h2 class="section-heading">Categories of Works</h2>
+        <p class="section-desc" style="margin: 0 auto;">Discover writing across diverse literary and screen formats.</p>
+
+        <div class="category-tabs">
+          <button class="tab-btn active" data-filter="all">All Categories</button>
+          <button class="tab-btn" data-filter="books">Books</button>
+          <button class="tab-btn" data-filter="scripts">Scripts</button>
+          <button class="tab-btn" data-filter="stories">Short Stories</button>
+          <button class="tab-btn" data-filter="articles">Articles</button>
+          <button class="tab-btn" data-filter="poems">Poems</button>
+        </div>
+      </div>
+
+      <div class="category-grid">
+        <!-- Books Card -->
+        <div class="category-card" data-category="books">
+          <div class="cat-icon">📚</div>
+          <h3>Published Books</h3>
+          <p>Full-length published books including India's premier Tamil cinema editing craft volume and poetry books.</p>
+          <span class="cat-count">2 Books Published</span>
+        </div>
+
+        <!-- Scripts Card -->
+        <div class="category-card" data-category="scripts">
+          <div class="cat-icon">📜</div>
+          <h3>Screenplays & Scripts</h3>
+          <p>Feature length film screenplays, documentary treatments, and narrative drama scripts.</p>
+          <span class="cat-count">10+ Screenplays</span>
+        </div>
+
+        <!-- Short Stories Card -->
+        <div class="category-card" data-category="stories">
+          <div class="cat-icon">📖</div>
+          <h3>Short Stories</h3>
+          <p>Evocative fiction exploring Tamil culture, urban life, human relationships, and subtle drama.</p>
+
+          <span class="cat-count">15+ Stories</span>
+        </div>
+
+        <!-- Articles Card -->
+        <div class="category-card" data-category="articles">
+          <div class="cat-icon">📰</div>
+          <h3>Articles & Essays</h3>
+          <p>Insightful essays on cinema grammar, literary critique, and editorial craftsmanship.</p>
+          <span class="cat-count">25+ Published Articles</span>
+        </div>
+
+        <!-- Poems Card -->
+        <div class="category-card" data-category="poems">
+          <div class="cat-icon">✍️</div>
+          <h3>Poems (கவிதைகள்)</h3>
+          <p>Contemporary Tamil poetry capturing quiet human observation and rhythmic imagery.</p>
+          <span class="cat-count">50+ Poems</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6 — ACHIEVEMENTS & RECOGNITION -->
+  <section class="achievements-section" id="achievements">
+    <div class="container">
+      <div style="text-align: center;">
+        <span class="section-tag">Impact & Reach</span>
+        <h2 class="section-heading">Achievements & Recognition</h2>
+        <p class="section-desc" style="margin: 0 auto;">Key accomplishments across years of writing, editing, and mentorship.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number" data-target="20" data-suffix="+">0</div>
+          <div class="stat-label">Published Works</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-number" data-target="15" data-suffix="+">0</div>
+          <div class="stat-label">Years of Writing</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-number" data-target="10" data-suffix="+">0</div>
+          <div class="stat-label">Awards & Honors</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-number" data-target="5000" data-suffix="+">0</div>
+          <div class="stat-label">Readers & Students</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7 — TESTIMONIALS -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="container">
+      <div style="text-align: center;">
+        <span class="section-tag">Endorsements</span>
+        <h2 class="section-heading">What Readers & Collaborators Say</h2>
+        <p class="section-desc" style="margin: 0 auto;">Reflections from publishers, readers, and fellow storytellers.</p>
+      </div>
+
+      <div class="testimonial-carousel">
+        <!-- Review 1 -->
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote-text">
+            "An unforgettable storyteller whose writing stays with the reader long after the final page."
+          </p>
+          <div class="author-meta">
+            <div class="author-name">Literary Reader</div>
+            <div class="author-role">Tamil Literature Society</div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote-text">
+            "His book on film editing is the definitive text that bridges technical precision with artistic emotion for Tamil filmmakers."
+          </p>
+          <div class="author-meta">
+            <div class="author-name">Independent Film Director</div>
+            <div class="author-role">Chennai International Film Festival</div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote-text">
+            "Jeeva's poetry speaks directly to the soul. A voice of quiet power and profound clarity in contemporary Tamil verse."
+          </p>
+          <div class="author-meta">
+            <div class="author-name">Senior Publisher</div>
+            <div class="author-role">Tamil Literary Publications</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8 — LATEST NEWS / UPDATES -->
+  <section class="news-section" id="news">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <span class="section-tag">Activity Log</span>
+          <h2 class="section-heading" style="margin-bottom: 0;">Latest News & Updates</h2>
+        </div>
+        <a href="#contact" class="btn btn-secondary">View All Updates →</a>
+      </div>
+
+      <div class="news-grid">
+        <!-- News 1 -->
+        <article class="news-card">
+          <span class="news-tag">Book Launch</span>
+          <h3>New Edition: Film Editing Craft</h3>
+          <p>Revised hardcover edition launched with updated chapters on digital workflows and narrative rhythm.</p>
+          <span class="news-date">October 2025</span>
+        </article>
+
+        <!-- News 2 -->
+        <article class="news-card">
+          <span class="news-tag">Literary Event</span>
+          <h3>Keynote Speaker at Book Festival</h3>
+          <p>Delivered an insightful lecture on 'Screenwriting and the Written Word' at the annual literary fair.</p>
+          <span class="news-date">January 2026</span>
+        </article>
+
+        <!-- News 3 -->
+        <article class="news-card">
+          <span class="news-tag">Interview</span>
+          <h3>In Conversation: Screen & Page</h3>
+          <p>Feature interview discussing the cross-pollination between film editing precision and fiction writing.</p>
+          <span class="news-date">March 2026</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 9 — CONTACT CTA -->
+  <section class="cta-section" id="contact">
+    <div class="container">
+      <div class="cta-box">
+        <span class="section-tag">Let's Connect</span>
+        <h2 class="font-serif">Have a Publishing Opportunity, Speaking Invitation, or Collaboration in Mind?</h2>
+        <p>I am always open to discussing new manuscripts, film screenplays, literary workshops, or speaking engagements.</p>
+        <button class="btn btn-primary" onclick="openModal('contactModal')">
+          Contact Jeeva Ponnuchamy →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3 class="font-serif">Jeeva Ponnuchamy</h3>
+          <p class="font-tamil" style="color: var(--accent-light); margin-bottom: 0.5rem;">ஜீவா பொன்னுச்சாமி</p>
+          <p>Author, Storyteller, Screenwriter & Film Editor based in Tamil Nadu, India.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#featured">Works</a></li>
+            <li><a href="#journey">Journey</a></li>
+            <li><a href="#categories">Explore</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Social Media</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/jeevaponnuchamy/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.facebook.com/groups/947593002085067/" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="https://www.linkedin.com/in/jeeva-ponnuchamy-95544612a/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Get in Touch</h4>
+          <ul>
+            <li><a href="mailto:hello@jeevaponnuchamy.com">hello@jeevaponnuchamy.com</a></li>
+            <li><a href="tel:+919876543210">+91 (Tamil Nadu, India)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Jeeva Ponnuchamy. All rights reserved.</span>
+        <span>Crafted with Words & Cinematic Precision</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: Work Details -->
+  <div class="modal-overlay" id="workModal">
+    <div class="modal-box">
+      <button class="modal-close">&times;</button>
+      <h3 class="font-serif" id="modalTitle" style="font-size: 1.6rem; margin-bottom: 1rem; color: var(--accent-light);">Work Title</h3>
+      <div id="modalDetails" style="color: var(--text-muted); line-height: 1.7; font-size: 1rem;">
+        Details content...
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Full Biography -->
+  <div class="modal-overlay" id="aboutModal">
+    <div class="modal-box" style="max-width: 700px;">
+      <button class="modal-close">&times;</button>
+      <h3 class="font-serif" style="font-size: 1.8rem; margin-bottom: 1rem; color: var(--accent-light);">Full Biography — Jeeva Ponnuchamy</h3>
+      <div style="color: var(--text-muted); line-height: 1.8; font-size: 0.98rem; max-height: 60vh; overflow-y: auto;">
+        <p style="margin-bottom: 1rem;">
+          Jeeva Ponnuchamy is an acclaimed Tamil author, screenwriter, and film editor whose work spans over fifteen years of cinema and literature. Graduating with First Class Honours in Film Editing from the renowned MGR Government Film and Television Institute of Tamil Nadu (2006–2009), he quickly established himself as a master of visual rhythm and story pacing.
+        </p>
+        <p style="margin-bottom: 1rem;">
+          Inside the edit suite, Jeeva has edited 60+ student short films, 13 independent documentaries, and 2 feature films, as well as landmark documentary campaigns for the Government of Tamil Nadu.
+        </p>
+        <p>
+          On the page, Jeeva is the author of India's first Tamil-language book on film editing craft—a work submitted to the 66th National Film Awards in the Best Book on Cinema category—as well as collections of Tamil poetry and ongoing fiction projects.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Contact Form -->
+  <div class="modal-overlay" id="contactModal">
+    <div class="modal-box">
+      <button class="modal-close">&times;</button>
+      <h3 class="font-serif" style="font-size: 1.6rem; margin-bottom: 1rem; color: var(--accent-light);">Connect with Jeeva</h3>
+      <form onsubmit="alert('Thank you! Your message has been sent to Jeeva Ponnuchamy.'); return false;" style="display: flex; flex-direction: column; gap: 1rem;">
+        <div>
+          <label style="display: block; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.4rem;">Your Name</label>
+          <input type="text" required placeholder="John Doe" style="width: 100%; padding: 0.75rem; background: var(--bg-dark); border: 1px solid var(--border); color: #fff; border-radius: var(--radius-sm);">
+        </div>
+        <div>
+          <label style="display: block; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.4rem;">Your Email</label>
+          <input type="email" required placeholder="john@example.com" style="width: 100%; padding: 0.75rem; background: var(--bg-dark); border: 1px solid var(--border); color: #fff; border-radius: var(--radius-sm);">
+        </div>
+        <div>
+          <label style="display: block; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.4rem;">Message / Inquiry</label>
+          <textarea rows="4" required placeholder="Write your publishing, collaboration, or media inquiry here..." style="width: 100%; padding: 0.75rem; background: var(--bg-dark); border: 1px solid var(--border); color: #fff; border-radius: var(--radius-sm);"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="align-self: flex-start; margin-top: 0.5rem;">
+          Send Message →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

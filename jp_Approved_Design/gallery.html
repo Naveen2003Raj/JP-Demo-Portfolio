@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — Jeeva Ponnuchamy · Events, Lectures & Workshops</title>
+  <meta name="description" content="Visual gallery archive of Jeeva Ponnuchamy — Event photographs, film institute lectures, book launch ceremonies, and editing workshops with detailed mini descriptions.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Tamil:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Specific Page Styling for Gallery */
+    .gallery-hero {
+      padding-top: 9rem;
+      padding-bottom: 5rem;
+      background: radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.04) 0%, transparent 60%);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .gallery-section {
+      padding: 5rem 0 7rem 0;
+    }
+
+    .gallery-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 3.5rem;
+    }
+
+    .gallery-grid-full {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .gallery-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .gallery-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-accent);
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.75);
+    }
+
+    .gallery-img-wrap {
+      width: 100%;
+      height: 260px;
+      position: relative;
+      background: #000;
+      overflow: hidden;
+      filter: grayscale(100%);
+      transition: filter 0.5s ease;
+    }
+
+    .gallery-card:hover .gallery-img-wrap {
+      filter: grayscale(0%);
+    }
+
+    .gallery-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-card:hover .gallery-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .gallery-card-body {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .gallery-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .gallery-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-full);
+    }
+
+    .gallery-date-loc {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    .gallery-title {
+      font-size: 1.3rem;
+      margin-bottom: 0.6rem;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .gallery-mini-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      margin-top: 0.5rem;
+      flex-grow: 1;
+    }
+
+    .gallery-footer-action {
+      border-top: 1px solid var(--border);
+      margin-top: 1.25rem;
+      padding-top: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-main);
+    }
+
+    .gallery-footer-action span.expand-icon {
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-card:hover .gallery-footer-action span.expand-icon {
+      transform: translateX(4px);
+      color: #ffffff;
+    }
+
+    /* Lightbox Specific Modal */
+    .lightbox-img-container {
+      width: 100%;
+      max-height: 50vh;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      margin-bottom: 1.5rem;
+      background: #000;
+    }
+
+    .lightbox-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Glow Overlay -->
+  <div class="bg-glow"></div>
+
+  <!-- NAVBAR -->
+  <header class="navbar scrolled">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <span class="accent">Jeeva</span> Ponnuchamy
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="works.html">Works</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="index.html#journey">Journey</a></li>
+        <li><a href="index.html#achievements">Recognition</a></li>
+        <li><a href="index.html#testimonials">Testimonials</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+
+      <button class="mobile-toggle" aria-label="Toggle navigation menu">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="gallery-hero">
+    <div class="container" style="max-width: 800px;">
+      <span class="section-tag">Visual Archives</span>
+      <h1 class="hero-title font-serif text-gradient" style="font-size: clamp(2.5rem, 5vw, 4.2rem);">
+        Events, Lectures & Workshops
+      </h1>
+      <p class="font-tamil" style="color: var(--text-muted); font-size: 1.1rem; margin-top: 0.5rem;">நிகழ்வுகள், உரைகள் மற்றும் பயிலரங்குகள்</p>
+      <p class="section-desc" style="margin: 1.5rem auto 0 auto; font-size: 1.05rem; line-height: 1.8;">
+        A visual record of guest lectures, book release ceremonies, film institute workshops, and literary panels with mini descriptions.
+      </p>
+    </div>
+  </section>
+
+  <!-- GALLERY CATALOG & FILTERS -->
+  <section class="gallery-section">
+    <div class="container">
+      
+      <!-- Filter Tabs -->
+      <div class="gallery-filter-bar">
+        <button class="tab-btn active" data-gallery-filter="all">All Photos</button>
+        <button class="tab-btn" data-gallery-filter="lectures">Keynote Lectures</button>
+        <button class="tab-btn" data-gallery-filter="launches">Book Launches</button>
+        <button class="tab-btn" data-gallery-filter="workshops">Film Workshops</button>
+        <button class="tab-btn" data-gallery-filter="awards">Award Ceremonies</button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="gallery-grid-full">
+
+        <!-- ITEM 1: LECTURE -->
+        <article class="gallery-card" data-gallery-category="lectures" onclick="openLightbox('images/author_portrait.png', 'Keynote Masterclass: The Invisible Cut', 'MGR Film Institute • March 2024', 'Delivering an intensive masterclass on Film Editing Craft & Shot Pacing to graduating student editors at the MGR Government Film and Television Institute of Tamil Nadu. Discussed the emotional mechanics of scene transitions and temporal rhythm.')">
+          <div class="gallery-img-wrap">
+            <img src="images/author_portrait.png" alt="Keynote Masterclass: The Invisible Cut" onerror="this.src='../jp/Gemini_Generated_Image_qxf53rqxf53rqxf5.png'">
+          </div>
+          <div class="gallery-card-body">
+            <div class="gallery-meta-row">
+              <span class="gallery-badge">Keynote Lecture</span>
+              <span class="gallery-date-loc">Chennai • Mar 2024</span>
+            </div>
+            <h3 class="gallery-title">Keynote Masterclass: The Invisible Cut</h3>
+            <p class="gallery-mini-desc">
+              Addressing student editors at MGR Film Institute on scene transition rhythm, temporal restraint, and editing philosophy.
+            </p>
+            <div class="gallery-footer-action">
+              <span>View Full Photo & Details</span>
+              <span class="expand-icon">→</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ITEM 2: BOOK LAUNCH -->
+        <article class="gallery-card" data-gallery-category="launches" onclick="openLightbox('images/book_editing.png', 'Official Launch: Craft of Film Editing Book', 'Chennai • November 2018', 'Unveiling India\'s first Tamil-language book on film editing craft (திரைப்பட படத்தொகுப்பு). The ceremony brought together veteran film editors, authors, and film academy faculty.')">
+          <div class="gallery-img-wrap">
+            <img src="images/book_editing.png" alt="Craft of Film Editing Book Launch" onerror="this.src='../jp/image_8fc0c551.png'">
+          </div>
+          <div class="gallery-card-body">
+            <div class="gallery-meta-row">
+              <span class="gallery-badge">Book Launch</span>
+              <span class="gallery-date-loc">Chennai • Nov 2018</span>
+            </div>
+            <h3 class="gallery-title">Launch of 'Film Editing Craft' Book</h3>
+            <p class="gallery-mini-desc">
+              Official launch of India's first Tamil book on film editing, attended by film academy directors and literary scholars.
+            </p>
+            <div class="gallery-footer-action">
+              <span>View Full Photo & Details</span>
+              <span class="expand-icon">→</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ITEM 3: WORKSHOP -->
+        <article class="gallery-card" data-gallery-category="workshops" onclick="openLightbox('images/book_editing.png', 'Hands-on Edit Suite Mentorship Session', 'Coimbatore • August 2022', 'Conducting a multi-day interactive workshop in an edit suite, guiding young student editors through timeline organization, non-linear trimming, and rough cut assembly.')">
+          <div class="gallery-img-wrap">
+            <img src="images/book_editing.png" alt="Hands-on Edit Suite Mentorship" onerror="this.src='../jp/image_8fc0c551.png'">
+          </div>
+          <div class="gallery-card-body">
+            <div class="gallery-meta-row">
+              <span class="gallery-badge">Film Workshop</span>
+              <span class="gallery-date-loc">Coimbatore • Aug 2022</span>
+            </div>
+            <h3 class="gallery-title">Hands-on Edit Suite Mentorship</h3>
+            <p class="gallery-mini-desc">
+              Guiding student editors through hands-on non-linear editing workflows, timeline assembly, and shot pacing.
+            </p>
+            <div class="gallery-footer-action">
+              <span>View Full Photo & Details</span>
+              <span class="expand-icon">→</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ITEM 4: AWARD CEREMONY -->
+        <article class="gallery-card" data-gallery-category="awards" onclick="openLightbox('images/author_portrait.png', '66th National Film Awards Delegation', 'New Delhi • December 2019', 'Representing the Tamil film editing craft book submitted to the 66th National Film Awards in the Best Book on Cinema category in New Delhi.')">
+          <div class="gallery-img-wrap">
+            <img src="images/author_portrait.png" alt="66th National Film Awards Delegation" onerror="this.src='../jp/Gemini_Generated_Image_qxf53rqxf53rqxf5.png'">
+          </div>
+          <div class="gallery-card-body">
+            <div class="gallery-meta-row">
+              <span class="gallery-badge">Award Ceremony</span>
+              <span class="gallery-date-loc">New Delhi • Dec 2019</span>
+            </div>
+            <h3 class="gallery-title">66th National Film Awards Submission</h3>
+            <p class="gallery-mini-desc">
+              National Film Awards submission ceremony in New Delhi for the premier Tamil cinema editing craft book.
+            </p>
+            <div class="gallery-footer-action">
+              <span>View Full Photo & Details</span>
+              <span class="expand-icon">→</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ITEM 5: LECTURE / PANEL -->
+        <article class="gallery-card" data-gallery-category="lectures" onclick="openLightbox('images/book_poetry.png', 'Chennai International Book Fair Panel', 'Chennai • January 2023', 'Panel discussion on \'Screenwriting and the Written Word\' alongside literary critics and film screenwriters, discussing story adaptation.')">
+          <div class="gallery-img-wrap">
+            <img src="images/book_poetry.png" alt="Chennai International Book Fair Panel" onerror="this.src='../jp/Gemini_Generated_Image_qxf53rqxf53rqxf5.png'">
+          </div>
+          <div class="gallery-card-body">
+            <div class="gallery-meta-row">
+              <span class="gallery-badge">Literary Panel</span>
+              <span class="gallery-date-loc">Chennai • Jan 2023</span>
+            </div>
+            <h3 class="gallery-title">Chennai Book Fair Literary Panel</h3>
+            <p class="gallery-mini-desc">
+              Panel presentation exploring screenwriting structure, character arcs, and translating prose into cinematic visuals.
+            </p>
+            <div class="gallery-footer-action">
+              <span>View Full Photo & Details</span>
+              <span class="expand-icon">→</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ITEM 6: POETRY LAUNCH -->
+        <article class="gallery-card" data-gallery-category="launches" onclick="openLightbox('images/book_poetry.png', 'Tamil Poetry Collection Release Ceremony', 'Madurai • July 2014', 'Literary gathering celebrating the release of Jeeva\'s collected volume of Tamil poetry (கவிதைகள்), attended by regional poets and scholars.')">
+          <div class="gallery-img-wrap">
+            <img src="images/book_poetry.png" alt="Tamil Poetry Collection Release Ceremony" onerror="this.src='../jp/Gemini_Generated_Image_qxf53rqxf53rqxf5.png'">
+          </div>
+          <div class="gallery-card-body">
+            <div class="gallery-meta-row">
+              <span class="gallery-badge">Poetry Launch</span>
+              <span class="gallery-date-loc">Madurai • Jul 2014</span>
+            </div>
+            <h3 class="gallery-title">Tamil Poetry Volume Release</h3>
+            <p class="gallery-mini-desc">
+              Literary book release event celebrating Jeeva's collected volume of Tamil poetry and verse.
+            </p>
+            <div class="gallery-footer-action">
+              <span>View Full Photo & Details</span>
+              <span class="expand-icon">→</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3 class="font-serif">Jeeva Ponnuchamy</h3>
+          <p class="font-tamil" style="color: var(--text-muted); margin-bottom: 0.5rem;">ஜீவா பொன்னுச்சாமி</p>
+          <p>Author, Storyteller, Screenwriter & Film Editor based in Tamil Nadu, India.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="works.html">Works</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Social Media</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/jeevaponnuchamy/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.facebook.com/groups/947593002085067/" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="https://www.linkedin.com/in/jeeva-ponnuchamy-95544612a/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Get in Touch</h4>
+          <ul>
+            <li><a href="mailto:hello@jeevaponnuchamy.com">hello@jeevaponnuchamy.com</a></li>
+            <li><a href="tel:+919876543210">+91 (Tamil Nadu, India)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Jeeva Ponnuchamy. All rights reserved.</span>
+        <span>Visual Archives — Events, Lectures & Workshops</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="modal-overlay" id="galleryLightboxModal">
+    <div class="modal-box" style="max-width: 720px; padding: 2rem;">
+      <button class="modal-close">&times;</button>
+      <div class="lightbox-img-container">
+        <img id="lightboxImg" src="" alt="Gallery Full Photo">
+      </div>
+      <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-dim); margin-bottom: 0.5rem;" id="lightboxMeta">
+        Location & Date
+      </div>
+      <h3 class="font-serif" id="lightboxTitle" style="font-size: 1.6rem; margin-bottom: 0.8rem; color: #ffffff;">
+        Event Title
+      </h3>
+      <p id="lightboxDesc" style="color: var(--text-muted); line-height: 1.7; font-size: 0.98rem;">
+        Mini description detail...
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Gallery Page Filter Script
+    document.addEventListener('DOMContentLoaded', () => {
+      const filterBtns = document.querySelectorAll('[data-gallery-filter]');
+      const galleryCards = document.querySelectorAll('[data-gallery-category]');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filter = btn.getAttribute('data-gallery-filter');
+
+          galleryCards.forEach(card => {
+            if (filter === 'all' || card.getAttribute('data-gallery-category') === filter) {
+              card.style.display = 'flex';
+              setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }, 50);
+            } else {
+              card.style.opacity = '0';
+              card.style.transform = 'translateY(10px)';
+              setTimeout(() => { card.style.display = 'none'; }, 300);
+            }
+          });
+        });
+      });
+    });
+
+    // Lightbox Modal Trigger
+    window.openLightbox = function(imgSrc, title, meta, description) {
+      document.getElementById('lightboxImg').src = imgSrc;
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightboxMeta').textContent = meta;
+      document.getElementById('lightboxDesc').textContent = description;
+      
+      const modal = document.getElementById('galleryLightboxModal');
+      if (modal) {
+        modal.classList.add('active');
+      }
+    };
+  </script>
+</body>
+</html>

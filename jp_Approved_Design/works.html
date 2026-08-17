@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Works — Jeeva Ponnuchamy · Books, Interviews & Short Films</title>
+  <meta name="description" content="Explore the full body of work by Jeeva Ponnuchamy — Published Tamil books, live interviews, short film editing credits, documentaries, and screenplays.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Tamil:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Cross-browser Specific Page Styling for Works */
+    .works-hero {
+      padding-top: 9rem;
+      padding-bottom: 5rem;
+      background: radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.04) 0%, transparent 60%);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .works-section {
+      padding: 5rem 0 7rem 0;
+    }
+
+    .works-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 3.5rem;
+    }
+
+    .works-grid-full {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .work-item-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .work-item-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-accent);
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+    }
+
+    .work-media-preview {
+      width: 100%;
+      height: 240px;
+      position: relative;
+      background: #000;
+      overflow: hidden;
+      filter: grayscale(100%);
+      transition: filter 0.5s ease;
+    }
+
+    .work-item-card:hover .work-media-preview {
+      filter: grayscale(0%);
+    }
+
+    .work-media-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .work-item-card:hover .work-media-preview img {
+      transform: scale(1.05);
+    }
+
+    .play-overlay-icon {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.4);
+      opacity: 0.8;
+      transition: opacity 0.3s ease;
+    }
+
+    .work-item-card:hover .play-overlay-icon {
+      opacity: 1;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .play-btn-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(239, 238, 231, 0.9);
+      color: #0a0a09;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .work-item-body {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .work-item-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .work-item-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-full);
+    }
+
+    .work-item-year {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    .work-item-title {
+      font-size: 1.4rem;
+      margin-bottom: 0.6rem;
+      color: var(--text-main);
+    }
+
+    .work-item-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .work-item-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .work-action-btn {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: var(--transition);
+    }
+
+    .work-action-btn:hover {
+      color: #ffffff;
+      gap: 0.7rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Glow Overlay -->
+  <div class="bg-glow"></div>
+
+  <!-- NAVBAR -->
+  <header class="navbar scrolled">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <span class="accent">Jeeva</span> Ponnuchamy
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="works.html" class="active">Works</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="index.html#journey">Journey</a></li>
+        <li><a href="index.html#categories">Explore</a></li>
+        <li><a href="index.html#achievements">Recognition</a></li>
+        <li><a href="index.html#testimonials">Testimonials</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+
+      <button class="mobile-toggle" aria-label="Toggle navigation menu">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="works-hero">
+    <div class="container" style="max-width: 800px;">
+      <span class="section-tag">Portfolio Showcase</span>
+      <h1 class="hero-title font-serif text-gradient" style="font-size: clamp(2.5rem, 5vw, 4.2rem);">
+        Books, Live Interviews & Short Films
+      </h1>
+      <p class="font-tamil" style="color: var(--text-muted); font-size: 1.1rem; margin-top: 0.5rem;">படைப்புகள், நேர்காணல்கள் மற்றும் குறும்படங்கள்</p>
+      <p class="section-desc" style="margin: 1.5rem auto 0 auto; font-size: 1.05rem; line-height: 1.8;">
+        Explore published literature, live interviews on film editing craft, documentary projects, and student short film editing credits.
+      </p>
+    </div>
+  </section>
+
+  <!-- WORKS CATALOG & FILTERS -->
+  <section class="works-section">
+    <div class="container">
+      
+      <!-- Filter Tabs -->
+      <div class="works-filter-bar">
+        <button class="tab-btn active" data-work-filter="all">All Works</button>
+        <button class="tab-btn" data-work-filter="books">Books & Publications</button>
+        <button class="tab-btn" data-work-filter="interviews">Live Interviews & Talks</button>
+        <button class="tab-btn" data-work-filter="films">Short Films & Documentaries</button>
+      </div>
+
+      <!-- Works Grid -->
+      <div class="works-grid-full">
+
+        <!-- WORK 1: BOOK -->
+        <article class="work-item-card" data-work-category="books">
+          <div class="work-media-preview">
+            <img src="images/book_editing.png" alt="The Art of Film Editing" onerror="this.src='../jp/image_8fc0c551.png'">
+          </div>
+          <div class="work-item-body">
+            <div class="work-item-meta">
+              <span class="work-item-badge">Book / Cinema</span>
+              <span class="work-item-year">2018</span>
+            </div>
+            <h3 class="work-item-title">The Art of Film Editing (திரைப்பட படத்தொகுப்பு)</h3>
+            <p class="work-item-desc">
+              India's first comprehensive Tamil-language book decoding cinema editing principles, rhythm, and shot assembly. Submitted to the 66th National Film Awards for Best Book on Cinema.
+            </p>
+            <div class="work-item-footer">
+              <button class="work-action-btn" onclick="openModal('workModal', 'The Art of Film Editing', 'India\'s first comprehensive Tamil book on film editing craft. Nominated/Submitted to 66th National Film Awards.')">
+                View Details →
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- WORK 2: LIVE INTERVIEW VIDEO -->
+        <article class="work-item-card" data-work-category="interviews">
+          <div class="work-media-preview">
+            <img src="images/author_portrait.png" alt="In Conversation: Craft of Film Editing" onerror="this.src='../jp/Gemini_Generated_Image_qxf53rqxf53rqxf5.png'">
+            <div class="play-overlay-icon">
+              <div class="play-btn-circle">▶</div>
+            </div>
+          </div>
+          <div class="work-item-body">
+            <div class="work-item-meta">
+              <span class="work-item-badge">Live Interview</span>
+              <span class="work-item-year">2023</span>
+            </div>
+            <h3 class="work-item-title">In Conversation: The Invisible Cut</h3>
+            <p class="work-item-desc">
+              Live broadcast interview discussing scene pacing, emotional restraint in editing, and bridging Tamil literature with cinematic structure.
+            </p>
+            <div class="work-item-footer">
+              <button class="work-action-btn" onclick="openModal('videoModal', 'Live Interview: The Invisible Cut', 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+                Watch Live Video →
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- WORK 3: SHORT FILM -->
+        <article class="work-item-card" data-work-category="films">
+          <div class="work-media-preview">
+            <img src="images/author_portrait.png" alt="The Last Frame Short Film" onerror="this.src='../jp/image_8fc0c551.png'">
+            <div class="play-overlay-icon">
+              <div class="play-btn-circle">▶</div>
+            </div>
+          </div>
+          <div class="work-item-body">
+            <div class="work-item-meta">
+              <span class="work-item-badge">Short Film (Editor)</span>
+              <span class="work-item-year">2021</span>
+            </div>
+            <h3 class="work-item-title">The Last Frame (கடைசி காட்சி)</h3>
+            <p class="work-item-desc">
+              Award-winning student short film edited frame by frame. Screened at regional short film festivals across Tamil Nadu.
+            </p>
+            <div class="work-item-footer">
+              <button class="work-action-btn" onclick="openModal('workModal', 'The Last Frame Short Film', 'Lead Film Editor across production and post-production. Awarded Best Editing at Regional Student Short Film Festival.')">
+                Watch Short Film →
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- WORK 4: BOOK -->
+        <article class="work-item-card" data-work-category="books">
+          <div class="work-media-preview">
+            <img src="images/book_poetry.png" alt="Echoes of the Soul Poetry Book" onerror="this.src='../jp/Gemini_Generated_Image_qxf53rqxf53rqxf5.png'">
+          </div>
+          <div class="work-item-body">
+            <div class="work-item-meta">
+              <span class="work-item-badge">Poetry Collection</span>
+              <span class="work-item-year">2014</span>
+            </div>
+            <h3 class="work-item-title">Echoes of the Soul (கவிதைகள்)</h3>
+            <p class="work-item-desc">
+              A collected volume of contemporary Tamil poetry reflecting on solitude, time, nature, and quiet human introspections.
+            </p>
+            <div class="work-item-footer">
+              <button class="work-action-btn" onclick="openModal('workModal', 'Echoes of the Soul (கவிதைகள்)', 'A celebrated collection of Tamil verse exploring human memory and quiet observation.')">
+                View Details →
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- WORK 5: LIVE TALK / INTERVIEW -->
+        <article class="work-item-card" data-work-category="interviews">
+          <div class="work-media-preview">
+            <img src="images/author_portrait.png" alt="Screenwriting & Rhythm Masterclass" onerror="this.src='../jp/Gemini_Generated_Image_qxf53rqxf53rqxf5.png'">
+            <div class="play-overlay-icon">
+              <div class="play-btn-circle">▶</div>
+            </div>
+          </div>
+          <div class="work-item-body">
+            <div class="work-item-meta">
+              <span class="work-item-badge">Live Panel / Talk</span>
+              <span class="work-item-year">2024</span>
+            </div>
+            <h3 class="work-item-title">Screenwriting & Visual Rhythm Panel</h3>
+            <p class="work-item-desc">
+              Recorded live session from Chennai International Book Fair on translating written story prose into film edit timelines.
+            </p>
+            <div class="work-item-footer">
+              <button class="work-action-btn" onclick="openModal('videoModal', 'Screenwriting & Visual Rhythm Panel', 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+                Watch Live Panel →
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- WORK 6: DOCUMENTARY FILM -->
+        <article class="work-item-card" data-work-category="films">
+          <div class="work-media-preview">
+            <img src="images/author_portrait.png" alt="Silent Ripples Documentary" onerror="this.src='../jp/image_8fc0c551.png'">
+            <div class="play-overlay-icon">
+              <div class="play-btn-circle">▶</div>
+            </div>
+          </div>
+          <div class="work-item-body">
+            <div class="work-item-meta">
+              <span class="work-item-badge">Documentary (Editor)</span>
+              <span class="work-item-year">2019</span>
+            </div>
+            <h3 class="work-item-title">Silent Ripples (ஆவணப்படம்)</h3>
+            <p class="work-item-desc">
+              Independent feature documentary exploring rural water conservation and community resilience in Tamil Nadu.
+            </p>
+            <div class="work-item-footer">
+              <button class="work-action-btn" onclick="openModal('workModal', 'Silent Ripples Documentary', 'Edited over 40 hours of raw footage into a 60-minute feature documentary. Official Selection at Environmental Film Festival.')">
+                View Film Details →
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3 class="font-serif">Jeeva Ponnuchamy</h3>
+          <p class="font-tamil" style="color: var(--text-muted); margin-bottom: 0.5rem;">ஜீவா பொன்னுச்சாமி</p>
+          <p>Author, Storyteller, Screenwriter & Film Editor based in Tamil Nadu, India.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="works.html">Works</a></li>
+            <li><a href="index.html#journey">Journey</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Social Media</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/jeevaponnuchamy/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.facebook.com/groups/947593002085067/" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="https://www.linkedin.com/in/jeeva-ponnuchamy-95544612a/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Get in Touch</h4>
+          <ul>
+            <li><a href="mailto:hello@jeevaponnuchamy.com">hello@jeevaponnuchamy.com</a></li>
+            <li><a href="tel:+919876543210">+91 (Tamil Nadu, India)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Jeeva Ponnuchamy. All rights reserved.</span>
+        <span>Works Portfolio — Books, Interviews & Short Films</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: Work Details -->
+  <div class="modal-overlay" id="workModal">
+    <div class="modal-box">
+      <button class="modal-close">&times;</button>
+      <h3 class="font-serif" id="modalTitle" style="font-size: 1.6rem; margin-bottom: 1rem; color: #ffffff;">Work Title</h3>
+      <div id="modalDetails" style="color: var(--text-muted); line-height: 1.7; font-size: 0.95rem;">
+        Details content...
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Video Player Overlay -->
+  <div class="modal-overlay" id="videoModal">
+    <div class="modal-box" style="max-width: 800px; padding: 1.5rem;">
+      <button class="modal-close">&times;</button>
+      <h3 class="font-serif" id="videoTitle" style="font-size: 1.4rem; margin-bottom: 1rem; color: #ffffff;">Video Title</h3>
+      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000; border-radius: var(--radius-sm);">
+        <iframe id="videoIframe" src="" style="position: absolute; top:0; left:0; width:100%; height:100%; border:none;" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Works Page Filter Script
+    document.addEventListener('DOMContentLoaded', () => {
+      const filterBtns = document.querySelectorAll('[data-work-filter]');
+      const workCards = document.querySelectorAll('[data-work-category]');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filter = btn.getAttribute('data-work-filter');
+
+          workCards.forEach(card => {
+            if (filter === 'all' || card.getAttribute('data-work-category') === filter) {
+              card.style.display = 'flex';
+              setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }, 50);
+            } else {
+              card.style.opacity = '0';
+              card.style.transform = 'translateY(10px)';
+              setTimeout(() => { card.style.display = 'none'; }, 300);
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
